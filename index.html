@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel McDonald's • VTS XITER 🍔 | 20:20</title>
+<style>
+  :root{
+    --amarelo:#FFD600;
+    --amarelo2:#FFEB3B;
+    --laranja:#FF6D00;
+    --laranja2:#FF9100;
+    --fundo:#070400;
+    --fundo2:#120A00;
+    --borda:#FFB30080;
+    --vermelho:#FF1744;
+    --verde:#00E676;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{
+    height:100%;width:100%;background:#000;
+    font-family:'Segoe UI',Arial,sans-serif;color:var(--amarelo2);
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
+  }
+
+  /* ✅ PROPORÇÃO EXATA 20:20 = 1:1 = QUADRADO PERFEITO */
+  .painel{
+    position:relative;
+    width:min(94vw, 94vh); /* 20÷20=1 → largura = altura */
+    aspect-ratio: 20 / 20; /* <--- EXATAMENTE O QUE VOCÊ PEDIU */
+    background:
+      radial-gradient(900px 900px at 30% 20%, #2A1400 0%, var(--fundo) 55%, #000 100%);
+    border:2px solid var(--amarelo);
+    border-radius:14px;
+    box-shadow:
+      0 0 8px var(--amarelo),
+      0 0 24px #FF9100AA,
+      0 0 60px #FF6D0040,
+      inset 0 0 30px #140800;
+    padding:10px;
+    display:flex;flex-direction:column;gap:6px;
+    overflow:hidden;
+  }
+
+  /* ⭐🌟 FUNDO ESTRELADO */
+  .estrelas{
+    position:absolute;inset:0;pointer-events:none;opacity:.35;
+    background-image:
+      radial-gradient(1px 1px at 8% 12%, #fff 50%, transparent 100%),
+      radial-gradient(1px 1px at 88% 18%, #fff 50%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 22% 82%, #fff 50%, transparent 100%),
+      radial-gradient(1px 1px at 72% 60%, #fff 50%, transparent 100%),
+      radial-gradient(1px 1px at 48% 38%, #fff 50%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 94% 90%, #fff 50%, transparent 100%),
+      radial-gradient(1px 1px at 4% 58%, #fff 50%, transparent 100%);
+    animation:brilha 4s ease-in-out infinite alternate;
+  }
+  @keyframes brilha{from{opacity:.12}to{opacity:.55}}
+
+  /* 🍔 TÍTULO */
+  .titulo{
+    text-align:center;font-weight:900;letter-spacing:1px;
+    font-size:clamp(13px,2.2vw,22px);
+    color:var(--amarelo);
+    text-shadow:0 0 4px #fff,0 0 10px var(--amarelo),0 0 22px var(--laranja);
+  }
+  .subtitulo{
+    text-align:center;font-size:clamp(7px,1.1vw,10px);
+    letter-spacing:1.5px;color:#FFE082;opacity:.95;
+    text-shadow:0 0 4px #FF910080;
+  }
+
+  /* 📂 ABAS */
+  .abas{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+  .aba{
+    background:linear-gradient(180deg,#2A1400,#0E0700);
+    border:1px solid var(--borda);color:#FFE082;
+    border-radius:6px;padding:3px 0;text-align:center;
+    font-size:clamp(8px,1.2vw,11px);font-weight:800;
+    text-shadow:0 0 4px #FF910080;cursor:pointer;
+  }
+  .aba.ativa{
+    background:linear-gradient(180deg,#C43A00,#5A1A00);
+    color:#FFF59D;box-shadow:0 0 10px #FF9100CC;
+    border-color:var(--amarelo);
+  }
+
+  /* 📊 INFO TÉCNICA */
+  .info{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    gap:3px;font-size:clamp(7px,1.05vw,9.5px);
+    text-align:center;color:#FFE082;
+    background:#14080066;border:1px solid #FFB30033;
+    border-radius:5px;padding:2px;
+    text-shadow:0 0 4px #FF910080;
+  }
+
+  /* BLOCO CONFIG */
+  .bloco{
+    background:#14080055;border:1px solid #FFB30033;
+    border-radius:6px;padding:3px 4px;
+    font-size:clamp(7px,1.05vw,10px);
+  }
+  .tit-bloco{
+    color:#FFF176;font-weight:800;
+    background:linear-gradient(90deg,#C43A00,#FF9100,#C43A00);
+    padding:1px 4px;border-radius:3px;margin-bottom:2px;
+    text-shadow:0 0 3px #000;font-size:clamp(7.5px,1.15vw,10.5px);
+  }
+  .linha{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+  .chk{display:flex;align-items:center;gap:3px}
+  .chk input{accent-color:var(--laranja);width:11px;height:11px}
+  .sel{
+    display:flex;align-items:center;justify-content:space-between;
+    background:#1A0C00;border:1px solid var(--borda);
+    border-radius:4px;padding:1px 3px;flex:1;min-width:70px;
+  }
+  .sel select{background:transparent;border:none;outline:none;color:var(--amarelo2);font-weight:700;font-size:clamp(7px,1vw,9.5px)}
+  .radio{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+  .radio label{display:flex;align-items:center;gap:2px;font-size:clamp(7px,1vw,9.5px)}
+  .radio input{accent-color:var(--laranja)}
+
+  /* ⚙️ GRADE 3 COLUNAS PERFEITA PARA QUADRADO 20:20 */
+  .grade{
+    display:grid;grid-template-columns:repeat(2,1fr);
+    gap:4px;flex:1;align-content:center;
+  }
+
+  /* 🔘 TOGGLE ON/OFF */
+  .toggle{
+    display:flex;align-items:center;justify-content:space-between;
+    background:linear-gradient(180deg,#1A0C00,#0A0500);
+    border:1.2px solid var(--borda);border-radius:6px;
+    padding:4px 5px;font-size:clamp(8px,1.25vw,12px);
+    color:#FFECB3;text-shadow:0 0 4px #FF910080;
+    box-shadow:0 0 5px #FF910022,inset 0 0 6px #000;
+    cursor:pointer;user-select:none;transition:.15s;
+  }
+  .toggle:hover{border-color:var(--amarelo)}
+  .chave{
+    width:clamp(28px,3.6vw,38px);height:clamp(14px,1.8vw,19px);
+    background:#2A0000;border-radius:999px;position:relative;
+    border:1px solid var(--vermelho);transition:.2s;
+    box-shadow:inset 0 0 4px #000;
+  }
+  .chave::after{
+    content:"";position:absolute;top:1px;left:1.5px;
+    width:calc(58% - 3px);height:calc(100% - 2px);
+    background:var(--vermelho);border-radius:50%;
+    box-shadow:0 0 6px var(--vermelho);transition:.2s;
+  }
+  .toggle.on .chave{background:#3A1A00;border-color:var(--amarelo)}
+  .toggle.on .chave::after{
+    left:calc(42% + 1.5px);
+    background:var(--amarelo);
+    box-shadow:0 0 8px var(--amarelo),0 0 14px var(--laranja);
+  }
+  .toggle.on{
+    border-color:var(--amarelo);color:#FFF9C4;
+    text-shadow:0 0 5px var(--amarelo);
+    box-shadow:0 0 9px #FFB300AA;
+  }
+
+  /* 🎚️ FOV ÚNICO 0‑360 */
+  .slider{
+    background:linear-gradient(180deg,#1A0C00,#0A0500);
+    border:1.2px solid var(--borda);border-radius:6px;
+    padding:3px 5px;font-size:clamp(7.5px,1.15vw,10.5px);
+    box-shadow:0 0 6px #FF910033,inset 0 0 6px #000;
+  }
+  .linha-fov{display:flex;justify-content:space-between}
+  .slider input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:5px;
+    border-radius:999px;outline:none;margin-top:2px;
+    background:linear-gradient(90deg,#FF1744,#FFD600,#FF6D00);
+    box-shadow:0 0 5px #FFB300AA;
+  }
+  .slider input::-webkit-slider-thumb{
+    -webkit-appearance:none;width:13px;height:13px;border-radius:50%;
+    background:var(--amarelo);border:2px solid #fff;
+    box-shadow:0 0 7px var(--amarelo);cursor:pointer;
+  }
+  .slider input::-moz-range-thumb{
+    width:13px;height:13px;border-radius:50%;
+    background:var(--amarelo);border:2px solid #fff;
+    box-shadow:0 0 7px var(--amarelo);cursor:pointer;
+  }
+  .escala{
+    display:flex;justify-content:space-between;
+    font-size:clamp(6px,.9vw,8px);opacity:.8;margin-top:1px;
+  }
+
+  /* 🟡🟠 BOTÕES */
+  .botoes{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+  .btn{
+    padding:5px 2px;border-radius:7px;font-weight:900;
+    font-size:clamp(8.5px,1.3vw,12.5px);letter-spacing:.3px;
+    border:1.5px solid var(--amarelo);cursor:pointer;
+    background:linear-gradient(180deg,#C43A00,#5A1A00);
+    color:#FFF59D;text-shadow:0 0 5px #000;
+    box-shadow:0 0 10px #FF910088,inset 0 0 8px #2A0A00;
+    position:relative;overflow:hidden;transition:.15s;
+  }
+  .btn:hover{transform:translateY(-1px);box-shadow:0 0 18px #FFB300CC}
+  .btn:active{transform:scale(.99)}
+  .btn.ok{
+    border-color:var(--verde);color:#C8FDD9;
+    background:linear-gradient(180deg,#004D2B,#002415);
+    text-shadow:0 0 5px var(--verde);box-shadow:0 0 14px #00E67688;
+  }
+  .btn.load{
+    border-color:#29B6F6;color:#B3E5FC;
+    text-shadow:0 0 5px #29B6F6;box-shadow:0 0 14px #29B6F688;
+  }
+  .barra{
+    height:2.3px;background:#00000088;border-radius:3px;
+    overflow:hidden;margin-top:2px;
+  }
+  .barra>div{height:100%;width:0%;
+    background:linear-gradient(90deg,#FF1744,#FFD600,#00E676);
+    transition:.08s;
+  }
+
+  /* 📡 STATUS */
+  .status{
+    min-height:15px;text-align:center;
+    font-size:clamp(7px,1.05vw,10px);
+    background:#14080066;border:1px solid #FFB30033;
+    border-radius:5px;padding:2px;
+    color:#FFE082;text-shadow:0 0 4px #FF910080;
+  }
+  .status.ok{color:#B9F6CA;text-shadow:0 0 5px #00E676;border-color:#00E67688}
+  .status.ld{color:#B3E5FC;text-shadow:0 0 5px #29B6F6;border-color:#29B6F688}
+
+  .rodape{
+    font-size:clamp(6px,.9vw,8.5px);
+    text-align:center;color:#FFE082;opacity:.95;
+    text-shadow:0 0 3px #FF910070;line-height:1.2;
+  }
+</style>
+</head>
+<body>
+
+<div class="painel">
+  <div class="estrelas"></div>
+
+  <div class="titulo">🍔 PAINEL McDONALD'S • VTS XITER 🍟</div>
+  <div class="subtitulo">⭐🌟 100% HS • IA 200X • 120HZ • 120FPS • PROPORÇÃO: 20:20 🌟⭐</div>
+
+  <div class="abas">
+    <div class="aba ativa">🎯 AIM</div>
+    <div class="aba">👁️ ESP</div>
+    <div class="aba">⚙️ MISC</div>
+    <div class="aba">ℹ️ INFO</div>
+  </div>
+
+  <div class="info">
+    <div>📶 1‑12ms</div>
+    <div>⚡ 120Hz/120FPS</div>
+    <div>🤖 IA 200X</div>
+    <div>🎯 2X/4X 100%</div>
+  </div>
+
+  <div class="bloco">
+    <div class="tit-bloco">⚡ SENS • DPI • FF • ALVO • TIPO</div>
+    <div class="linha">
+      <div class="chk"><input type="checkbox" data-reset> 200X</div>
+      <div class="chk"><input type="checkbox" data-reset checked> PRO</div>
+      <div class="chk"><input type="checkbox" data-reset checked> FOV</div>
+      <div class="chk"><input type="checkbox" data-reset checked> PAREDES</div>
+      <div class="radio"><b>DPI:</b>
+        <label><input type="radio" name="dpi" data-reset>B</label>
+        <label><input type="radio" name="dpi" data-reset checked>M</label>
+        <label><input type="radio" name="dpi" data-reset>A</label>
+      </div>
+      <div class="sel"><span>FF:</span><select data-reset><option>MAX</option><option>NORMAL</option></select></div>
+      <div class="sel"><span>ALVO:</span><select data-reset><option>CABEÇA</option><option>PESCOÇO</option><option>PEITO</option></select></div>
+    </div>
+  </div>
+
+  <div class="grade">
+    <div class="toggle" data-fn>HS CABEÇA 👤🦴 <span class="chave"></span></div>
+    <div class="toggle" data-fn>HS PESCOÇO 🗣️🦴 <span class="chave"></span></div>
+    <div class="toggle" data-fn>RASTREAMENTO🚩AUTO🕹️ <span class="chave"></span></div>
+    <div class="toggle" data-fn>AIMKILL 🎯🩸👑 <span class="chave"></span></div>
+    <div class="toggle" data-fn>ESP LINHA 🪡 <span class="chave"></span></div>
+    <div class="toggle" data-fn>ESP BOX 🏆👌 <span class="chave"></span></div>
+    <div class="toggle" data-fn>ESP ESQUELETO 🏆👌 <span class="chave"></span></div>
+  </div>
+
+  <div class="slider">
+    <div class="linha-fov"><span>🎯 AIM FOV</span><span id="vFov">[ 180.0 ]</span></div>
+    <input type="range" id="fov" min="0" max="360" step="0.1" value="180" data-reset>
+    <div class="escala"><span>0°</span><span>180°</span><span>360°</span></div>
+  </div>
+
+  <div class="botoes">
+    <button class="btn" id="btnFF">▶️ INICIAR FREE FIRE MAX</button>
+    <button class="btn" id="btnInjetar">💉 INJETAR<div class="barra"><div id="prog"></div></div></button>
+  </div>
+
+  <div class="status" id="status">⏳ Aguardando ação...</div>
+
+  <div class="rodape">
+    🍓🩸💀 100% HS • XIAOMI/SAMSUNG/ANDROID • WI‑FI 🍔 |
+    🔫 UMP MP40 MP5 M1887 M1014 M590 AC80 CARAPINA |
+    🎯 DESERTE AWM M82B SCAR M4 AK 👑🏆👾
+  </div>
+</div>
+
+<script>
+  const BASE = "⏳ Aguardando ação...";
+  const status = document.getElementById('status');
+  const fov = document.getElementById('fov');
+  const vFov = document.getElementById('vFov');
+  const btnFF = document.getElementById('btnFF');
+  const btnInjetar = document.getElementById('btnInjetar');
+  const prog = document.getElementById('prog');
+  let ocupado=false;
+
+  // 🚨 RESET AUTOMÁTICO EM QUALQUER ALTERAÇÃO
+  function resetStatus(){
+    status.textContent = BASE;
+    status.className = "status";
+  }
+
+  document.querySelectorAll('.toggle[data-fn]').forEach(el=>{
+    el.onclick = ()=>{ el.classList.toggle('on'); resetStatus(); }
+  });
+
+  fov.oninput = ()=>{
+    vFov.textContent = `[ ${Number(fov.value).toFixed(1)} ]`;
+    resetStatus();
+  };
+
+  document.querySelectorAll('[data-reset]').forEach(e=>{
+    ['input','change','click'].forEach(ev=>e.addEventListener(ev,resetStatus));
+  });
+
+  document.querySelectorAll('.aba').forEach(a=>{
+    a.onclick=()=>{
+      document.querySelectorAll('.aba').forEach(x=>x.classList.remove('ativa'));
+      a.classList.add('ativa');
+    }
+  });
+
+  btnFF.onclick=()=>{
+    status.textContent="🚀 ABRINDO FREE FIRE MAX 🍔";
+    status.className="status ld";
+    setTimeout(resetStatus,2200);
+  };
+
+  // 💉 ANIMAÇÃO INJETAR
+  btnInjetar.onclick = async ()=>{
+    if(ocupado) return;
+    ocupado=true;
+    resetStatus();
+    btnInjetar.classList.remove('ok');
+    btnInjetar.classList.add('load');
+    btnInjetar.firstChild.textContent="⏳ INJETANDO CÓDIGOS...";
+    status.textContent="🟠 INJETANDO CÓDIGOS NA MEMÓRIA 🍟";
+    status.className="status ld";
+    prog.style.width="0%";
+    for(let p=0;p<=100;p+=2){ prog.style.width=p+"%"; await new Promise(r=>setTimeout(r,25)); }
+    btnInjetar.classList.remove('load');
+    btnInjetar.classList.add('ok');
+    btnInjetar.firstChild.textContent="✅ CÓDIGOS INJETADOS";
+    status.textContent="🟢 CÓDIGOS INJETADOS COM SUCESSO • 100% HS 🍓🩸💀🍔";
+    status.className="status ok";
+    setTimeout(()=>prog.style.width="0%",900);
+    ocupado=false;
+  };
+</script>
+
+</body>
+</html>
